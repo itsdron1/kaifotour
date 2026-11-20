@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privacyPolicy } from "@/data/privacy-policy";
 import { getPublishedTour } from "@/data/tours";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
@@ -61,7 +62,7 @@ export function legalMetadata(locale: Locale, doc: LegalDoc): Metadata {
     locale,
     path: `/legal/${doc}`,
     title: t.legal.documents[doc],
-    description: t.meta.legalDescription,
+    description: doc === "privacy" ? privacyPolicy[locale].description : t.meta.legalDescription,
     noindex: true,
   });
 }
