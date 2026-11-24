@@ -1,6 +1,6 @@
 "use client";
 
-import { List, WhatsappLogo, X } from "@phosphor-icons/react";
+import { List, Phone, WhatsappLogo, X } from "@phosphor-icons/react";
 import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
@@ -18,6 +18,8 @@ export interface HeaderProps {
   homeHref: string;
   navItems: NavItem[];
   whatsappHref: string;
+  /** Телефон: номер текстом и ссылка tel: */
+  phone: { display: string; href: string };
   /** overlay: прозрачный поверх фото, тёмный после скролла. solid: всегда тёмный */
   variant?: "overlay" | "solid";
   labels: {
@@ -28,6 +30,7 @@ export interface HeaderProps {
     language: string;
     message: string;
     newTab: string;
+    phone: string;
   };
 }
 
@@ -49,7 +52,7 @@ function Logo() {
   );
 }
 
-export function Header({ locale, homeHref, navItems, whatsappHref, variant = "overlay", labels }: HeaderProps) {
+export function Header({ locale, homeHref, navItems, whatsappHref, phone, variant = "overlay", labels }: HeaderProps) {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,6 +112,15 @@ export function Header({ locale, homeHref, navItems, whatsappHref, variant = "ov
 
           <div className="flex items-center gap-3 lg:gap-5">
             <LanguageSwitch locale={locale} label={labels.language} className="hidden sm:flex" />
+            {/* Номер текстом на широких экранах, уже — иконка трубки: номер всё равно есть в HTML для Google Ads */}
+            <a
+              href={phone.href}
+              className="kicker inline-flex h-11 min-w-11 items-center justify-center gap-2 text-mist transition-colors duration-300 hover:text-on-dark xl:min-w-0"
+            >
+              <Phone size={18} aria-hidden="true" className="xl:h-4 xl:w-4" />
+              <span className="sr-only">{labels.phone}: </span>
+              <span className="sr-only whitespace-nowrap xl:not-sr-only">{phone.display}</span>
+            </a>
             <a
               href={whatsappHref}
               target="_blank"
@@ -194,6 +206,11 @@ export function Header({ locale, homeHref, navItems, whatsappHref, variant = "ov
               >
                 {labels.message}
               </ButtonLink>
+              <a href={phone.href} className="kicker inline-flex items-center gap-2 text-mist">
+                <Phone size={16} aria-hidden="true" />
+                <span className="sr-only">{labels.phone}: </span>
+                {phone.display}
+              </a>
               <LanguageSwitch locale={locale} label={labels.language} />
             </div>
           </m.div>

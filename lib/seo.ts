@@ -62,7 +62,7 @@ export function jsonLd(data: unknown): string {
 }
 
 /** Телефон для разметки — в международном формате, без пробелов и дефисов */
-export const schemaTelephone = `+${site.whatsapp.number}`;
+export const schemaTelephone = site.phone.e164;
 
 /** Один @id компании: разметка главной и страниц туров ссылается на один и тот же объект */
 export const organizationId = `${site.url}/#organization`;

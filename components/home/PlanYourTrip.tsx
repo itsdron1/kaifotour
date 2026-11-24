@@ -1,8 +1,9 @@
-import { MapPin } from "@phosphor-icons/react/dist/ssr";
+import { MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
 import { PlanTripForm } from "@/components/home/PlanTripForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
 /** «Plan Your Bali Trip» (docs/editorial-style.md, раздел 5): заголовок с тенью, форма и булавка */
 export function PlanYourTrip({ locale }: { locale: Locale }) {
@@ -24,6 +25,13 @@ export function PlanYourTrip({ locale }: { locale: Locale }) {
             </span>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">{plan.subtitle}</p>
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
+            <span className="kicker text-label">{t.footer.phone}</span>
+            <a href={`tel:${site.phone.e164}`} className="link-underline inline-flex items-center gap-2 font-medium">
+              <Phone size={18} aria-hidden="true" className="text-secondary" />
+              {site.phone.display}
+            </a>
+          </p>
         </Reveal>
 
         <Reveal className="lg:col-span-7" delay={0.08}>

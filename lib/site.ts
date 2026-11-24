@@ -67,6 +67,15 @@ export const GA_MEASUREMENT_ID = "G-JPJBY0H6VS";
  */
 export const ANALYTICS_HOSTS = ["www.kaifotour-bali.com", "kaifotour-bali.com"];
 
+/**
+ * Телефон компании. Тот же номер принимает WhatsApp, поэтому wa.me берёт цифры отсюда.
+ * Номер текстом стоит в шапке, блоке контактов и футере: по нему Google Ads подтверждает кнопку звонка
+ */
+const phone = {
+  display: "+62 851-9010-1270",
+  e164: "+6285190101270",
+};
+
 /** Подтверждённые контакты и бренд (docs/tz-main.md, раздел 2) */
 export const site = {
   name: "KAIFO",
@@ -75,9 +84,11 @@ export const site = {
   palette: "deep-ocean-brass",
   /** Цвет интерфейса браузера на мобильных = тёмная база палитры */
   themeColor: "#0F2230",
+  phone,
   whatsapp: {
-    display: "+62 851-9010-1270",
-    number: "6285190101270",
+    display: phone.display,
+    /** Для wa.me: только цифры, без плюса */
+    number: phone.e164.slice(1),
   },
   instagram: {
     handle: "@kaifo.bali",

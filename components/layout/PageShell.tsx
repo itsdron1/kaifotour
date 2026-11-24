@@ -5,6 +5,7 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { getDictionary } from "@/lib/dictionaries";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { mainNav } from "@/lib/nav";
+import { site } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 interface PageShellProps {
@@ -32,6 +33,7 @@ export function PageShell({ locale, children, headerVariant = "overlay", after }
         homeHref={localizedPath(locale, "/")}
         navItems={mainNav(locale)}
         whatsappHref={whatsappUrl(t.whatsapp.general)}
+        phone={{ display: site.phone.display, href: `tel:${site.phone.e164}` }}
         variant={headerVariant}
         labels={{
           home: `KAIFO, ${t.nav.home}`,
@@ -40,6 +42,7 @@ export function PageShell({ locale, children, headerVariant = "overlay", after }
           closeMenu: t.a11y.closeMenu,
           language: t.a11y.language,
           message: t.cta.message,
+          phone: t.footer.phone,
           newTab: t.a11y.newTab,
         }}
       />

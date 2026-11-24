@@ -30,8 +30,8 @@ export function Footer({ locale }: { locale: Locale }) {
     {
       // тот же номер, но звонком: с телефона по нему можно сразу позвонить
       label: t.footer.phone,
-      value: site.whatsapp.display,
-      href: `tel:+${site.whatsapp.number}`,
+      value: site.phone.display,
+      href: `tel:${site.phone.e164}`,
       icon: <Phone size={20} aria-hidden="true" />,
     },
     {
