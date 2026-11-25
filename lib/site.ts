@@ -58,8 +58,12 @@ const openingHours = {
  */
 export const SITE_URL = "https://www.kaifotour-bali.com";
 
-/** Google Analytics 4. ID публичный, он и так виден в коде каждой страницы */
-export const GA_MEASUREMENT_ID = "G-JPJBY0H6VS";
+/**
+ * Ресурсы Google Analytics 4: каждый получает свой config, события без send_to уходят во все сразу.
+ * Первый — старый ресурс, на его событиях держатся конверсии; второй — новый.
+ * ID публичные, они и так видны в коде каждой страницы
+ */
+export const GA_MEASUREMENT_IDS = ["G-JPJBY0H6VS", "G-BR1QNXNDMP"] as const;
 
 /**
  * Хосты, на которых грузится аналитика (GA4 или GTM). На localhost, *.vercel.app

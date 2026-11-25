@@ -5,7 +5,7 @@
 | Что | Где в коде | Как включается |
 |---|---|---|
 | **Vercel Web Analytics** — посещения без cookies | `<Analytics />` в `app/(en\|ru\|id)/layout.tsx` | Vercel → проект → **Analytics → Enable** |
-| **Google Analytics 4** `G-JPJBY0H6VS` (прямой gtag.js) | `components/analytics/SiteAnalytics.tsx`, ID — `GA_MEASUREMENT_ID` в `lib/site.ts` | всегда, но только на боевом адресе |
+| **Google Analytics 4**, два ресурса: `G-JPJBY0H6VS` (старый, на его событиях конверсии) и `G-BR1QNXNDMP` (новый). Один gtag.js, `config` на каждый, события без `send_to` уходят в оба | `components/analytics/SiteAnalytics.tsx`, ID — `GA_MEASUREMENT_IDS` в `lib/site.ts` | всегда, но только на боевом адресе |
 | **Согласие на cookies** (Consent Mode v2) и баннер | `lib/analytics.ts`, `components/analytics/CookieBanner.tsx` | вместе с GA4 |
 | **События конверсий** | один общий обработчик `components/analytics/AnalyticsEvents.tsx` | вместе с GA4 |
 

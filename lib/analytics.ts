@@ -91,14 +91,15 @@ export function saveConsentChoice(choice: ConsentChoice): void {
 /**
  * Встроенный скрипт, который выполняется при разборе страницы, до загрузки gtag.js или GTM.
  * Порядок важен и виден в HTML: consent default → сохранённый выбор → js → config.
+ * config ставится на каждый ресурс GA4 по очереди: gtag.js грузится один раз, второй ресурс он настраивает сам.
  * На хостах не из ANALYTICS_HOSTS скрипт ничего не делает, и gtag.js потом не грузится.
  */
-export function analyticsInitScript(mode: AnalyticsMode, id: string): string {
+export function analyticsInitScript(mode: AnalyticsMode, ids: readonly string[]): string {
   const denied = JSON.stringify({ ...consentState("denied"), wait_for_update: 500 });
   const granted = JSON.stringify(consentState("granted"));
   const start =
     mode === "ga"
-      ? `gtag('js',new Date());gtag('config',${JSON.stringify(id)});`
+      ? `gtag('js',new Date());${ids.map((id) => `gtag('config',${JSON.stringify(id)});`).join("")}`
       : `dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`;
   return `(function(){
 if(${JSON.stringify(ANALYTICS_HOSTS)}.indexOf(location.hostname)<0)return;
