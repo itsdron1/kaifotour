@@ -6,12 +6,26 @@ interface TourGalleryProps {
   title: string;
 }
 
+/** Сколько кадров тура показываем: обложка выше, здесь до 8 фото галереи */
+const MAX_PHOTOS = 8;
+
+/** Ряд под главными кадрами: столбцов столько, сколько фото, чтобы последний ряд не оставался неполным */
+const restColumns: Record<number, string> = {
+  1: "",
+  2: "grid-cols-2",
+  3: "grid-cols-2 sm:grid-cols-3",
+  4: "grid-cols-2 sm:grid-cols-4",
+  5: "grid-cols-2 sm:grid-cols-5",
+};
+
 /**
  * Галерея тура. Раскладка зависит от числа кадров: лучше меньше фото, но с этого тура,
- * поэтому кадров бывает один или два. Три и больше — одно крупное фото и два поменьше.
+ * поэтому кадров бывает один или два. Три и больше — одно крупное фото и два поменьше,
+ * остальные (до восьми всего) — рядом ниже.
  */
 export function TourGallery({ images, title }: TourGalleryProps) {
   const shown = images.slice(0, 3);
+  const rest = images.slice(3, MAX_PHOTOS);
   if (shown.length === 0) return null;
 
   return (
@@ -50,6 +64,19 @@ export function TourGallery({ images, title }: TourGalleryProps) {
           ))}
         </div>
       )}
+
+      {rest.length > 0 ? (
+        <div className={cn("mt-2 grid gap-2", restColumns[rest.length])}>
+          {rest.map((image) => (
+            <Photo
+              key={image.src}
+              image={image}
+              sizes="(min-width: 1024px) 14vw, (min-width: 640px) 25vw, 50vw"
+              className={rest.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}
+            />
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

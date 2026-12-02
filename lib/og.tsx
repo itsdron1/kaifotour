@@ -9,6 +9,20 @@ import type { Locale } from "@/lib/i18n";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
+/**
+ * Фото для карточки: стоковое берём по адресу (с шириной 1000), своё из public/ читаем с диска.
+ * При сборке сайт ещё не выложен, поэтому своё фото по адресу не получить
+ */
+async function loadPhoto(src: string): Promise<string | null> {
+  if (!src.startsWith("/")) return src.replace(/w=\d+/, "w=1000");
+  try {
+    const buffer = await readFile(path.join(process.cwd(), "public", src));
+    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
 /** Пропорции логотипа 4352 × 1228 */
 const LOGO_WIDTH = 198;
 const LOGO_HEIGHT = 56;
@@ -82,15 +96,15 @@ interface OgCardOptions {
 
 /** Карточка для соцсетей 1200x630: фото слева, курсивный заголовок на тёмной базе справа */
 export async function renderOgImage({ title, kicker, photo }: OgCardOptions): Promise<ImageResponse> {
-  const [fonts, logo] = await Promise.all([loadFonts(), loadLogo()]);
+  const [fonts, logo, image] = await Promise.all([loadFonts(), loadLogo(), photo ? loadPhoto(photo) : null]);
 
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", backgroundColor: colors.deep, color: colors.onDark }}>
-        {photo ? (
+        {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={photo.replace(/w=\d+/, "w=1000")}
+            src={image}
             alt=""
             width={470}
             height={630}

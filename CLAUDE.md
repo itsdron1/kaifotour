@@ -80,6 +80,7 @@
 
 - Кириллицу на `/ru` набирает Sofia Sans. В `:root:lang(ru)` (`app/globals.css`) Barlow записан именем: `var(--font-barlow)` содержит запасной вариант, и кириллица оставалась бы в Arial. Проверка — `CSS.getPlatformFontsForNode` или вкладка Fonts в DevTools.
 - Подключены только используемые начертания: Playfair 500 italic, Barlow 400 и 500, Barlow Condensed 600 (и Sofia те же). У всех `preload: false`. Новое начертание добавляем в `lib/fonts.ts` и `lib/fonts-cyrillic.ts`.
+- Реальные фото туров — `public/tours/<slug>/` (`cover.jpg`, `01.jpg`…), подключены в `data/media.ts` через `photo()`; откуда каждый кадр, кто на нём и что отбраковано — `docs/photo-mapping.md`. Исходники с Диска лежат в `_photos-source/` и в git не попадают (там GPS). Перед публикацией фото: поворот по EXIF, без метаданных, sRGB, JPEG до 400 КБ; галерея тура показывает до 8 кадров.
 - Ширины и качество фото заданы в `next.config.ts`; там же `minimumCacheTTL` на месяц, поэтому при замене фото меняем его адрес. Качество не из списка `qualities` Next отклонит. Колода и круг используют один `TOUR_CARD_PHOTO_SIZES`, чтобы браузер брал один файл.
 
 ## Тексты

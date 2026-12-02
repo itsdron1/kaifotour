@@ -149,7 +149,7 @@ export const tours: Tour[] = [
     environment: "water",
     collections: ["sunset"],
     image: "traditional-boat",
-    gallery: ["boat-dusk", "sunset-boats"],
+    gallery: ["traditional-boat-01", "traditional-boat-02", "traditional-boat-03"],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -202,7 +202,9 @@ export const tours: Tour[] = [
     environment: "water",
     collections: ["sunset"],
     image: "beat-boat",
-    gallery: ["boat-turquoise", "sunset-boats"],
+    gallery: [
+      "beat-boat-01", "beat-boat-02", "beat-boat-03", "beat-boat-04", "beat-boat-05", "beat-boat-06",
+    ],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -238,7 +240,7 @@ export const tours: Tour[] = [
     environment: "water",
     collections: [],
     image: "fishing",
-    gallery: ["fishing-boats", "boat-turquoise"],
+    gallery: ["fishing-01", "fishing-02", "fishing-03", "fishing-04", "fishing-05", "fishing-06"],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -309,7 +311,7 @@ export const tours: Tour[] = [
     environment: "water",
     collections: [],
     image: "snorkeling",
-    gallery: ["manta", "reef"],
+    gallery: ["snorkeling-01", "snorkeling-02", "snorkeling-03"],
     variants: [
       {
         // B2: docs/new-tours-content.md
@@ -364,7 +366,7 @@ export const tours: Tour[] = [
     environment: "land",
     collections: [],
     image: "atv",
-    gallery: ["atv-river"],
+    gallery: ["atv-01", "atv-02", "atv-03", "atv-04", "atv-05", "atv-06"],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -399,7 +401,9 @@ export const tours: Tour[] = [
     environment: "land",
     collections: [],
     image: "enduro",
-    gallery: ["enduro-trail", "batur-crater"],
+    gallery: [
+      "enduro-01", "enduro-02", "enduro-03", "enduro-04", "enduro-05", "enduro-06", "enduro-07", "enduro-08",
+    ],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -434,7 +438,7 @@ export const tours: Tour[] = [
     environment: "land",
     collections: [],
     image: "jeep",
-    gallery: ["jeep-volcano", "batur-sunrise"],
+    gallery: ["jeep-01", "jeep-02", "jeep-03", "jeep-04", "jeep-05", "jeep-06", "jeep-07"],
     variants: [
       {
         // B1: docs/new-tours-content.md
@@ -457,7 +461,7 @@ export const tours: Tour[] = [
           id: "Berbeda dengan Batur Sunrise Trekking, di sini tidak ada pendakian: seluruh rute ditempuh dengan jeep. Cocok kalau Anda tidak ingin trekking.",
         },
         ctaWhatsappText: interest("Batur Sunrise Jeep Safari"),
-        image: "jeep-volcano",
+        image: "jeep-batur-safari",
       },
     ],
     isMultiDay: false,
@@ -493,7 +497,7 @@ export const tours: Tour[] = [
     environment: "water",
     collections: [],
     image: "jet-ski",
-    gallery: ["jet-ski-aerial"],
+    gallery: ["jet-ski-01", "jet-ski-02", "jet-ski-03", "jet-ski-04", "jet-ski-05"],
     variants: [],
     isMultiDay: false,
     published: true,
@@ -528,7 +532,7 @@ export const tours: Tour[] = [
     environment: "land",
     collections: [],
     image: "harley",
-    gallery: ["coastal-ride"],
+    gallery: ["harley-01", "harley-02"],
     variants: [],
     isMultiDay: false,
     published: true,

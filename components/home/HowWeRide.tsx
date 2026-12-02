@@ -13,7 +13,7 @@ type SectorKey = keyof Dictionary["ride"]["sectors"];
 const sectors: { key: SectorKey; image: MediaKey; path: string; sizes: string; className: string }[] = [
   {
     key: "ocean",
-    image: "boat-turquoise",
+    image: "beat-boat-01",
     path: "/tours?category=ocean",
     sizes: "(min-width: 768px) 58vw, 100vw",
     className: "md:col-span-7 md:row-span-2",
@@ -27,7 +27,7 @@ const sectors: { key: SectorKey; image: MediaKey; path: string; sizes: string; c
   },
   {
     key: "sunset",
-    image: "sunset-boats",
+    image: "traditional-boat-01",
     path: "/tours?collection=sunset",
     sizes: "(min-width: 768px) 42vw, 100vw",
     className: "md:col-span-5",
