@@ -49,13 +49,15 @@ export function TourCardBack({ card, labels, placement, includes = 3, onClose, c
         {card.priceLabel}
       </p>
 
-      <ul className="mt-2 space-y-0.5 border-t border-dashed border-divider pt-2 text-[0.8125rem] leading-snug text-ink/85">
-        {card.includes.slice(0, includes).map((item) => (
-          <li key={item} className="line-clamp-1">
-            {item}
-          </li>
-        ))}
-      </ul>
+      {card.includes.length > 0 ? (
+        <ul className="mt-2 space-y-0.5 border-t border-dashed border-divider pt-2 text-[0.8125rem] leading-snug text-ink/85">
+          {card.includes.slice(0, includes).map((item) => (
+            <li key={item} className="line-clamp-1">
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <div className="mt-auto flex flex-col gap-1 pt-2">
         {/* Кнопка живёт над растянутой ссылкой карточки, иначе тап по ней открыл бы страницу тура */}

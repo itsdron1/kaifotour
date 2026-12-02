@@ -89,6 +89,8 @@ export interface Tour {
   gallery: MediaKey[];
   /** Дополнительные маршруты внутри тура (docs/new-tours-content.md, блок B) */
   variants: TourVariant[];
+  /** Заголовок блока вариантов, если это не маршруты, а варианты одного тура (Buggy: один или вдвоём) */
+  variantsTitle?: Localized;
   isMultiDay: boolean;
   published: boolean;
 }
@@ -172,7 +174,7 @@ export const tours: Tour[] = [
     },
     durationLabel: { ru: "3 часа", en: "3 hours" , id: "3 jam"},
     duration: "hours",
-    priceFromIDR: 350_000,
+    priceFromIDR: 450_000,
     includes: {
       ru: [
         "Круиз 3 часа",
@@ -298,7 +300,7 @@ export const tours: Tour[] = [
     },
     durationLabel: { ru: "До 9 часов", en: "Up to 9 hours" , id: "Sampai 9 jam"},
     duration: null,
-    priceFromIDR: 250_000,
+    priceFromIDR: 300_000,
     priceToIDR: 1_000_000,
     includes: {
       ru: ["Стандартные споты", "Премиум-выход с мантами", "Полный день на Нуса-Пенида, около 9 часов"],
@@ -426,7 +428,7 @@ export const tours: Tour[] = [
     },
     durationLabel: onRequest,
     duration: null,
-    priceFromIDR: 1_250_000,
+    priceFromIDR: 500_000,
     includes: {
       ru: ["Рассвет у вулкана", "Маршрут Batur / Kintamani", "Маршрут Ubud", "Маршрут Jatiluwih / Bedugul", "Маршрут Munduk"],
       en: ["Sunrise by the volcano", "Batur / Kintamani route", "Ubud route", "Jatiluwih / Bedugul route", "Munduk route"],
@@ -468,6 +470,77 @@ export const tours: Tour[] = [
     published: true,
   },
   {
+    slug: "buggy",
+    title: "Buggy Tours",
+    category: "offroad",
+    kicker: { ru: "04 / Бездорожье", en: "04 / Off-road", id: "04 / Off-Road" },
+    lead: {
+      ru: "Поездка на багги по бездорожью Бали. Можно сесть за руль одному или поехать вдвоём на двухместном багги.",
+      en: "An off-road buggy ride in Bali. Take the wheel on your own or ride as a pair in a two-seat tandem buggy.",
+      id: "Berkendara buggy off-road di Bali. Kemudikan buggy sendiri atau naik berdua dengan buggy tandem dua kursi.",
+    },
+    seoTitle: { en: "Off-Road Buggy Tours in Bali", ru: "Багги-туры по бездорожью на Бали", id: "Tur Buggy Off-Road di Bali" },
+    seoDescription: {
+      en: "Off-road buggy rides in Bali: take the wheel of a single buggy on your own or share a two-seat tandem buggy. Ask about dates and book on WhatsApp.",
+      ru: "Багги по бездорожью на Бали: садитесь за руль одиночного багги или берите двухместный тандем на двоих. Уточните даты и бронируйте поездку в WhatsApp.",
+      id: "Buggy off-road di Bali: kemudikan buggy single sendiri atau naik berdua dengan buggy tandem dua kursi. Tanyakan tanggal dan pesan perjalanan via WhatsApp.",
+    },
+    durationLabel: onRequest,
+    duration: null,
+    priceFromIDR: 1_100_000,
+    priceToIDR: 1_700_000,
+    // Что входит, маршрут и длительность уточняются у заказчика (docs/tour-content-questions.md)
+    includes: { ru: [], en: [], id: [] },
+    difficulty: null,
+    badge: null,
+    ctaWhatsappText: interestQuoted("Buggy Tours"),
+    environment: "land",
+    collections: [],
+    image: "buggy",
+    gallery: [
+      "buggy-01", "buggy-02", "buggy-03", "buggy-04", "buggy-05", "buggy-06", "buggy-07", "buggy-08",
+    ],
+    variantsTitle: { ru: "Варианты", en: "Options", id: "Pilihan" },
+    variants: [
+      {
+        id: "single",
+        title: "Single Buggy",
+        lead: {
+          ru: "Одиночный багги: вы сами за рулём.",
+          en: "A single buggy: you are the one behind the wheel.",
+          id: "Buggy single: Anda sendiri yang menyetir.",
+        },
+        priceFromIDR: 1_100_000,
+        includes: { ru: [], en: [], id: [] },
+        ctaWhatsappText: {
+          ru: "Здравствуйте! Интересует тур «Buggy Tours», одиночный багги",
+          en: 'Hello! I\'m interested in the "Buggy Tours" tour, single buggy',
+          id: 'Halo! Saya tertarik dengan tur "Buggy Tours", buggy single.',
+        },
+        image: "buggy-06",
+      },
+      {
+        id: "tandem",
+        title: "Tandem Buggy",
+        lead: {
+          ru: "Двухместный багги-тандем: едете вдвоём в одной машине.",
+          en: "A two-seat tandem buggy: the two of you ride in one vehicle.",
+          id: "Buggy tandem dua kursi: Anda berdua naik dalam satu kendaraan.",
+        },
+        priceFromIDR: 1_700_000,
+        includes: { ru: [], en: [], id: [] },
+        ctaWhatsappText: {
+          ru: "Здравствуйте! Интересует тур «Buggy Tours», багги-тандем на двоих",
+          en: 'Hello! I\'m interested in the "Buggy Tours" tour, tandem buggy for two',
+          id: 'Halo! Saya tertarik dengan tur "Buggy Tours", buggy tandem untuk berdua.',
+        },
+        image: "buggy-01",
+      },
+    ],
+    isMultiDay: false,
+    published: true,
+  },
+  {
     slug: "jet-ski",
     title: "Jet Ski Tours",
     category: "rides",
@@ -485,7 +558,7 @@ export const tours: Tour[] = [
     },
     durationLabel: { ru: "30 мин - 6 ч", en: "30 min - 6 h" , id: "30 menit - 6 jam"},
     duration: "hours",
-    priceFromIDR: 2_500_000,
+    priceFromIDR: 600_000,
     includes: {
       ru: ["Прогулка от 30 минут до 6 часов", "Sanur или Jimbaran", "Nusa Dua или Uluwatu"],
       en: ["Rides from 30 minutes to 6 hours", "Sanur or Jimbaran", "Nusa Dua or Uluwatu"],
@@ -520,7 +593,7 @@ export const tours: Tour[] = [
     },
     durationLabel: onRequest,
     duration: null,
-    priceFromIDR: 600_000,
+    priceFromIDR: 1_500_000,
     includes: {
       ru: ["5 моделей: Dyna, Sportster, Fat Bob, Heritage, Softail", "Гид", "Фото и видео"],
       en: ["5 models: Dyna, Sportster, Fat Bob, Heritage, Softail", "Guide", "Photos and video"],
@@ -608,7 +681,7 @@ export const tours: Tour[] = [
     },
     durationLabel: { ru: "1 день, ночной старт", en: "1 day, night start" , id: "1 hari, berangkat malam"},
     duration: "full-day",
-    priceFromIDR: 1_300_000,
+    priceFromIDR: 500_000,
     includes: {
       ru: [
         "Гид-проводник, фонари, трансфер",

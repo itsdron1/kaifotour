@@ -25,14 +25,16 @@ export function VariantCard({ variant, locale }: { variant: TourVariant; locale:
           <p className="kicker mt-3 text-[0.75rem] text-ink/75">{variant.durationLabel[locale]}</p>
         ) : null}
         <p className="mt-4 leading-relaxed text-ink/85">{variant.lead[locale]}</p>
-        <ul className="mt-5 grid gap-x-6 gap-y-2 text-[0.9375rem] leading-snug sm:grid-cols-2">
-          {variant.includes[locale].map((item) => (
-            <li key={item} className="flex gap-2.5">
-              <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        {variant.includes[locale].length > 0 ? (
+          <ul className="mt-5 grid gap-x-6 gap-y-2 text-[0.9375rem] leading-snug sm:grid-cols-2">
+            {variant.includes[locale].map((item) => (
+              <li key={item} className="flex gap-2.5">
+                <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {variant.note ? (
           <p className="mt-5 border-l-2 border-secondary pl-4 text-[0.9375rem] leading-relaxed text-ink/85">
             {variant.note[locale]}

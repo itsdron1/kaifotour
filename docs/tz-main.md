@@ -68,18 +68,21 @@
 
 **Карточки туров (контент — реальные категории с kaifotour-bali.com):**
 
+Цены обновлены 2 декабря 2026 по данным заказчика; на сайте они берутся из `data/tours.ts`.
+
 | Тур | Цена от | Кратко |
 |---|---|---|
 | Traditional Boat | 850K IDR | Закатные и вечерние круизы, ужин, живая музыка, огненное шоу |
-| Beat Boat | 350K IDR | 3-часовой круиз с остановками для купания, бар, DJ, вышка для прыжков (день 10:00–13:00 / вечер 15:00–18:30) |
+| Beat Boat | 450K IDR | 3-часовой круиз с остановками для купания, бар, DJ, вышка для прыжков (день 10:00–13:00 / вечер 15:00–18:30) |
 | Fishing | 490K–1.8M IDR | Локальная и профессиональная рыбалка, снаряжение и еда включены |
 | Surfing | 200K IDR | Серф-споты на секретных пляжах, малые группы, гиды |
-| Snorkeling | 250K–1M IDR | Стандартные споты + премиум с манта-рейсами, полный день на Нуса-Пенида (~9 часов) |
+| Snorkeling | 300K–1M IDR | Стандартные споты + премиум с манта-рейсами, полный день на Нуса-Пенида (~9 часов) |
 | ATV Tours | по запросу | Маршруты 1–4 часа, новая техника, гид, трансфер |
 | Enduro Tours | 1.5M IDR | Мотоциклы Yamaha/Honda/KTM, маршруты Kintamani, Tabanan, Secret Forest |
-| Jeep Tours | 1.25M IDR | Рассвет и вулканы: Batur/Kintamani, Ubud, Jatiluwih/Bedugul, Munduk |
-| Jet Ski Tours | по запросу | 30 мин – 6 часов, локации Sanur, Jimbaran, Nusa Dua, Uluwatu |
-| Harley Tours | 600K IDR | 5 моделей (Dyna, Sportster, Fat Bob, Heritage, Softail), гид, фото/видео |
+| Jeep Tours | 500K IDR | Рассвет и вулканы: Batur/Kintamani, Ubud, Jatiluwih/Bedugul, Munduk |
+| Jet Ski Tours | 600K IDR | 30 мин – 6 часов, локации Sanur, Jimbaran, Nusa Dua, Uluwatu |
+| Harley Tours | 1.5M IDR | 5 моделей (Dyna, Sportster, Fat Bob, Heritage, Softail), гид, фото/видео |
+| Buggy Tours | 1.1M IDR (один), 1.7M IDR (тандем) | Багги по бездорожью, один или вдвоём; остальное уточняется |
 
 Каждая карточка: фото, название, короткое описание, 3–5 пунктов «что включено», цена «от», приписка «Prices are for reference only», кнопка «Забронировать» → WhatsApp (можно с prefilled текстом `?text=Здравствуйте! Хочу забронировать [название тура]`).
 

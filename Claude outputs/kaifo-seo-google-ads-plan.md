@@ -91,7 +91,7 @@
 
 | Блок | Что писать |
 |---|---|
-| Title | Тур + место + «Bali» + бренд. Пример: «Mount Batur Sunrise Trekking in Bali — from 1.3M IDR \| KAIFO» |
+| Title | Тур + место + «Bali» + бренд. Пример: «Mount Batur Sunrise Trekking in Bali — from 500K IDR \| KAIFO» |
 | Description | 140–155 знаков, своими словами, с призывом: «Hike Mount Batur in the dark, watch the sunrise above the clouds, then hot springs. Hotel pickup. Book on WhatsApp.» |
 | Описание | 2–3 абзаца: что увидите, для кого подходит, чем отличается |
 | Программа | По времени: 02:00 pickup → 04:00 старт подъёма → … |

@@ -33,7 +33,7 @@ export function catalogMetadata(locale: Locale): Metadata {
 }
 
 /**
- * «Mount Batur Sunrise Trekking in Bali — from 1.3M IDR | KAIFO».
+ * «Mount Batur Sunrise Trekking in Bali — from 500K IDR | KAIFO».
  * Цену подставляет код из priceFromIDR, чтобы title не расходился с ценой тура;
  * у туров «по запросу» и там, где с ценой не помещается, title без цены.
  * Описание пишется для каждого тура отдельно, а не обрезается из текста тура.

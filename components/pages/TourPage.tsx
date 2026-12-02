@@ -59,7 +59,8 @@ export function TourPage({ locale, tour }: { locale: Locale; tour: Tour }) {
         name: tour.title,
         description: tour.lead[locale],
         url: tourUrl,
-        image: heroImage.src,
+        // своё фото лежит на сайте по относительному адресу, в разметке нужен полный
+        image: heroImage.src.startsWith("/") ? `${site.url}${heroImage.src}` : heroImage.src,
         inLanguage: locale,
         provider: {
           "@type": "TravelAgency",
@@ -164,19 +165,22 @@ export function TourPage({ locale, tour }: { locale: Locale; tour: Tour }) {
             <div className="lg:col-span-7 xl:col-span-8">
               <p className="max-w-prose text-xl leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">{tour.lead[locale]}</p>
 
-              <section aria-labelledby="includes-title" className="mt-14">
-                <h2 id="includes-title" className="display text-display-md">
-                  {t.tour.includes}
-                </h2>
-                <ul className="mt-6 grid border-t border-divider sm:grid-cols-2 sm:gap-x-10">
-                  {tour.includes[locale].map((item) => (
-                    <li key={item} className="flex gap-3 border-b border-divider py-4 text-lg leading-snug">
-                      <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              {/* У нового тура состав ещё уточняется: пустой блок не показываем */}
+              {tour.includes[locale].length > 0 ? (
+                <section aria-labelledby="includes-title" className="mt-14">
+                  <h2 id="includes-title" className="display text-display-md">
+                    {t.tour.includes}
+                  </h2>
+                  <ul className="mt-6 grid border-t border-divider sm:grid-cols-2 sm:gap-x-10">
+                    {tour.includes[locale].map((item) => (
+                      <li key={item} className="flex gap-3 border-b border-divider py-4 text-lg leading-snug">
+                        <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
               {notIncluded.length > 0 ? (
                 <section aria-labelledby="not-included-title" className="mt-14">
@@ -244,7 +248,7 @@ export function TourPage({ locale, tour }: { locale: Locale; tour: Tour }) {
               {tour.variants.length > 0 ? (
                 <section aria-labelledby="variants-title" className="mt-16">
                   <h2 id="variants-title" className="display text-display-md">
-                    {t.tour.variants}
+                    {tour.variantsTitle?.[locale] ?? t.tour.variants}
                   </h2>
                   <div className="mt-6 grid gap-6">
                     {tour.variants.map((variant) => (
